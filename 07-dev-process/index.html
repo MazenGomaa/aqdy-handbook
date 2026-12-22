@@ -1,0 +1,2340 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+    <meta name="robots" content="noindex, nofollow">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="How the Aqdy app and backend work, and why.">
+      
+      
+      
+      
+        <link rel="prev" href="../06-workflows/settings-offline.html">
+      
+      
+        <link rel="next" href="../08-concepts/index.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>7. Dev process - Aqdy Handbook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+        <script src="https://unpkg.com/iframe-worker/shim"></script>
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../css/print-site.css">
+    
+      <link rel="stylesheet" href="../css/print-site-material.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#7-dev-process" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../index.html" title="Aqdy Handbook" class="md-header__button md-logo" aria-label="Aqdy Handbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Aqdy Handbook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              7. Dev process
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../index.html" title="Aqdy Handbook" class="md-nav__button md-logo" aria-label="Aqdy Handbook" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Aqdy Handbook
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aqdy Handbook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../01-system/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. System overview
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1. System overview
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../02-flutter-core/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Flutter core
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2. Flutter core
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-flutter-core/startup.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start-up and DI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-flutter-core/routing.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing and the shell
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-flutter-core/network-errors.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-flutter-core/theme-l10n-storage.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Theme, language, storage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-flutter-core/push-widgets.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Push and shared widgets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../03-flutter-features/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Flutter features
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3. Flutter features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-flutter-features/auth.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    auth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-flutter-features/chat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-flutter-features/history.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-flutter-features/notifications.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-flutter-features/reminders.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    reminders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-flutter-features/settings.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-flutter-features/subscription.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    subscription
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../04-backend-core/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Backend core
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4. Backend core
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-backend-core/database.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Database and migrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-backend-core/running.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running it
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../05-backend-features/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Backend features
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5. Backend features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-backend-features/chat.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-backend-features/pdf.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    pdf
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-backend-features/history.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    history
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-backend-features/me.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    me
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-backend-features/notifications.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-backend-features/reminders.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    reminders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../06-workflows/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Workflows
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    6. Workflows
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-workflows/start-auth.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start and sign-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-workflows/analysis.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Analysis and chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-workflows/pdf-export.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PDF export
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-workflows/history.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    History
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-workflows/reminders.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reminders
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-workflows/settings-offline.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings and connection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="index.html" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Dev process
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    7. Dev process
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../08-concepts/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Concepts
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    8. Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-concepts/flutter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flutter and Dart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-concepts/python.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python and Flask
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-concepts/external.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    External services and patterns
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../09-tricks/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Tricks and gotchas
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    9. Tricks and gotchas
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-glossary.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../11-config/index.html" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Config, keys and APIs
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    11. Config, keys and APIs
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#lanes-who-may-edit-what" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lanes: who may edit what
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#branches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Branches
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-task-start-to-finish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One task, start to finish
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commits-and-prs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commits and PRs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ci-github-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CI (GitHub Actions)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#localization-tool-toolgen_l10nsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localization tool: tool/gen_l10n.sh
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#definition-of-done-short-form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Definition of done (short form)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="7-dev-process">7. Dev process<a class="headerlink" href="#7-dev-process" title="Permanent link">&para;</a></h1>
+<p>How six people (and their AI agents) work on one repo without stepping on each other: lanes, branches, task
+files, commits, pull requests, CI and the localization tool.</p>
+<h2 id="lanes-who-may-edit-what">Lanes: who may edit what<a class="headerlink" href="#lanes-who-may-edit-what" title="Permanent link">&para;</a></h2>
+<p>Each dev owns screens <strong>full-stack</strong>: the Flutter feature and the Flask endpoints behind it. The list lives in
+<code>docs/team-plan.md</code> under a <code>## &lt;GitHub username&gt;</code> heading, with an <strong>Owns</strong> list and <strong>Tasks (in order)</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>GitHub</th>
+<th>Flutter</th>
+<th>Flask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hh11909</td>
+<td>groundwork (router, themes, token interceptor, SSE reader, packages), <code>settings</code>, <code>subscription</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>MazenGomaa</td>
+<td><code>auth</code></td>
+<td>backend groundwork, <code>me</code>, deploy, <code>pdf</code></td>
+</tr>
+<tr>
+<td>amr0khaled</td>
+<td>none</td>
+<td><code>chat</code> (uploads, Gemini, jobs + SSE, follow-ups)</td>
+</tr>
+<tr>
+<td>Maro3060</td>
+<td><code>chat</code> (whole screen)</td>
+<td>none</td>
+</tr>
+<tr>
+<td>nesmaelsayed393</td>
+<td><code>history</code>, <code>notifications</code></td>
+<td><code>history</code>, <code>notifications</code> (FCM, devices, feed)</td>
+</tr>
+<tr>
+<td>8asmalaHesham</td>
+<td><code>reminders</code></td>
+<td><code>reminders</code></td>
+</tr>
+</tbody>
+</table>
+<p>Everything outside your lane is <strong>protected</strong>: <code>lib/core/**</code>, <code>lib/shared/**</code>, <code>lib/app.dart</code>, <code>pubspec.*</code>,
+CI, <code>tool/**</code>, <code>backend/app/core/**</code>, other features, and the two contracts (<code>docs/api-contract.md</code>,
+<code>docs/analysis-schema.md</code>). If you need a change there, you <strong>propose</strong> it (exact diff in your task file and
+PR description) and the owner of that path applies it. Rules: <code>docs/agents/lanes.md</code>.</p>
+<div class="admonition question">
+<p class="admonition-title">Why so strict?</p>
+<p>Every file two branches both touch is a future merge conflict. With six parallel branches, "just a small
+fix in core" from everyone adds up to a conflict on every merge. The lane rule moves those changes to one
+person per path.</p>
+</div>
+<p><strong>Nobody waits on a person.</strong> After the contract PR (#9, "Gate 0") merged, every dev coded against the
+docs, not against a teammate's unfinished work: Flutter features used <strong>fake data sources</strong> that return the
+contract's JSON; backend devs mocked Gemini, Firebase and each other's shared functions. When the real piece
+landed, one DI registration switched. That is why most features have a <code>fake_*_data_source.dart</code> that tests
+still use.</p>
+<h2 id="branches">Branches<a class="headerlink" href="#branches" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>gitGraph
+  commit id: "main"
+  branch develop
+  checkout develop
+  commit id: "PR #9 contract"
+  branch feature/auth/a1-screens
+  checkout feature/auth/a1-screens
+  commit id: "test(auth)"
+  commit id: "feat(auth)"
+  checkout develop
+  branch backend/b1-groundwork
+  checkout backend/b1-groundwork
+  commit id: "feat(backend)"
+  checkout develop
+  merge backend/b1-groundwork id: "PR #10"
+  merge feature/auth/a1-screens id: "PR #22"
+  branch docs/ui-design
+  checkout docs/ui-design
+  commit id: "docs"
+  checkout develop
+  merge docs/ui-design id: "PR #19"</code></pre>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Who</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>develop</code></td>
+<td>integration branch; every PR goes here</td>
+<td></td>
+</tr>
+<tr>
+<td><code>main</code></td>
+<td>the GitHub default branch; not used day to day</td>
+<td></td>
+</tr>
+<tr>
+<td><code>feature/&lt;feature&gt;/&lt;task&gt;</code></td>
+<td>a task in one feature (Flutter or backend side)</td>
+<td><code>feature/reminders/r1-crud</code></td>
+</tr>
+<tr>
+<td><code>backend/&lt;task&gt;</code></td>
+<td>backend groundwork (MazenGomaa)</td>
+<td><code>backend/b1-groundwork</code></td>
+</tr>
+<tr>
+<td><code>core/&lt;task&gt;</code></td>
+<td>Flutter groundwork (hh11909)</td>
+<td><code>core/connection-banner</code></td>
+</tr>
+<tr>
+<td><code>docs/&lt;task&gt;</code></td>
+<td>anyone; contract changes need agreement</td>
+<td><code>docs/ui-design</code></td>
+</tr>
+<tr>
+<td><code>fix/&lt;feature&gt;/&lt;issue&gt;</code></td>
+<td>a fix for a filed issue</td>
+<td><code>fix/chat/issue-140-followup-resend</code></td>
+</tr>
+<tr>
+<td><code>release/&lt;x.y.z&gt;</code> or tag <code>v*</code></td>
+<td>builds a release APK (see CI below)</td>
+<td><code>release/1.2.0</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Why <code>Closes #N</code> does not close the issue</p>
+<p>GitHub closes linked issues only when the PR merges into the repo's <strong>default branch</strong>. Here that is
+<code>main</code>, but PRs go into <code>develop</code>. So issues fixed on <code>develop</code> stay open until someone closes them by hand
+(the team writes "Fixed by #N, merged into develop").</p>
+</div>
+<h2 id="one-task-start-to-finish">One task, start to finish<a class="headerlink" href="#one-task-start-to-finish" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart TD
+  A["Find your section in docs/team-plan.md&lt;br/&gt;(gh api user)"] --&gt; B["git checkout develop; git pull&lt;br/&gt;git checkout -b feature/&amp;lt;f&amp;gt;/&amp;lt;task&amp;gt;"]
+  B --&gt; C["Copy docs/tasks/_TEMPLATE.md to&lt;br/&gt;docs/tasks/&amp;lt;branch&amp;gt;.md: goal, scope, TODO"]
+  C --&gt; U{"UI task?"}
+  U -- yes --&gt; UI["Read docs/ui-design.md + frames in docs/ui/&lt;br/&gt;fill 'UI reference'"]
+  U -- no --&gt; T
+  UI --&gt; T["Write tests first; see them fail"]
+  T --&gt; S["Implement one step"]
+  S --&gt; K["flutter analyze + feature tests&lt;br/&gt;or pytest in backend/"]
+  K --&gt; CM["Tick TODO, commit, push"]
+  CM --&gt; M{"more steps?"}
+  M -- yes --&gt; S
+  M -- no --&gt; D["Definition of done checklist&lt;br/&gt;(docs/agents/workflow.md)"]
+  D --&gt; PR["Draft PR into develop&lt;br/&gt;(never merge yourself; hh11909 merges)"]</code></pre>
+<p>The task file (<code>docs/tasks/&lt;branch&gt;.md</code>, template <code>docs/tasks/_TEMPLATE.md</code>) has: scope declaration, UI
+reference, tests to write first, steps/TODO, <strong>shared-code proposals</strong>, <strong>observed issues (not fixed)</strong> and a
+progress log. "Observed issues" is where drive-by fixes go instead of into the diff. The repo has about 95 of
+these files: they are a good history of why each piece looks the way it does.</p>
+<h2 id="commits-and-prs">Commits and PRs<a class="headerlink" href="#commits-and-prs" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Conventional Commits</strong> with the feature as scope: <code>feat(auth): add login cubit</code>,
+  <code>test(backend): cover token check</code>, <code>fix(chat): guard failed-chat follow-ups (#140)</code>. Types: <code>feat</code>, <code>fix</code>,
+  <code>test</code>, <code>refactor</code>, <code>docs</code>, <code>chore</code>.</li>
+<li>One task = one branch = <strong>one small PR into <code>develop</code></strong>, merged when done (no big merge at the end).</li>
+<li>A PR touching groundwork or docs gets the <strong><code>shared-change</code></strong> label and says which shared files it changes
+  and why.</li>
+<li><code>pubspec.lock</code> changes from a local <code>flutter pub get</code> are <strong>not</strong> committed (different Flutter versions
+  rewrite it); packages are a shared change.</li>
+</ul>
+<h2 id="ci-github-actions">CI (GitHub Actions)<a class="headerlink" href="#ci-github-actions" title="Permanent link">&para;</a></h2>
+<p>Three workflows in <code>.github/workflows/</code>:</p>
+<pre class="mermaid"><code>flowchart LR
+  P["push / PR"] --&gt; CI["ci.yml (Flutter)"]
+  P -- "backend/** changed" --&gt; BCI["backend-ci.yml"]
+  R["push release/** or tag v*"] --&gt; REL["release.yml"]
+  CI --&gt; C1["ARB check&lt;br/&gt;gen_l10n.sh --check"] --&gt; C2["generate l10n"] --&gt; C3["flutter analyze"] --&gt; C4["flutter test --coverage"]
+  CI --&gt; LC["Lane check (PRs from feature/*)&lt;br/&gt;warning only"]
+  BCI --&gt; B1["Postgres 16 service"] --&gt; B2["pip install"] --&gt; B3["python -m pytest&lt;br/&gt;(GEMINI_API_KEY=fake-key)"]
+  REL --&gt; R1["analyze + test"] --&gt; R2["write google-services.json&lt;br/&gt;from secret"] --&gt; R3["signing from secrets&lt;br/&gt;(else debug-signed)"] --&gt; R4["flutter build apk --release&lt;br/&gt;--dart-define ENV, BASE_URL"] --&gt; R5["artifact; tag = GitHub Release"]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Workflow</th>
+<th>Runs on</th>
+<th>What to know</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.github/workflows/ci.yml</code></td>
+<td>every PR and every pushed branch except <code>release/**</code></td>
+<td>A newer push cancels the older run (<code>concurrency</code>, <code>.github/workflows/ci.yml:14</code>). The <strong>lane check</strong> (<code>.github/workflows/ci.yml:68</code>) only looks at <code>feature/&lt;f&gt;/</code> branches and only at Flutter paths, and only warns (<code>ENFORCE: 'false'</code>); the <code>shared-change</code> label skips it.</td>
+</tr>
+<tr>
+<td><code>.github/workflows/backend-ci.yml</code></td>
+<td>pushes to <code>develop</code> and <code>feature/*</code>; PRs into <code>develop</code> that touch <code>backend/**</code></td>
+<td>Since PR #149 it starts a <strong>Postgres 16 service</strong> (<code>.github/workflows/backend-ci.yml:21</code>), so the database tests run in CI too. Gemini gets a fake key; tests mock it. Uses <code>python -m pytest</code> (<code>:46</code>) so <code>backend/</code> is on the import path (the bare <code>pytest</code> broke CI once, issue #31).</td>
+</tr>
+<tr>
+<td><code>.github/workflows/release.yml</code></td>
+<td>push of <code>release/**</code> or a <code>v*</code> tag, or by hand</td>
+<td>Refuses <code>ENV=prod</code> without <code>BASE_URL</code>, and non-https URLs outside dev (<code>.github/workflows/release.yml:144</code>). Version from the tag/branch name, build number from the run number (<code>:114</code>). A tag with <code>-</code> (e.g. <code>v1.2.0-rc.1</code>) becomes a pre-release (<code>:202</code>).</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Stale doc</p>
+<p><code>docs/agents/workflow.md</code> (section 9.1) still says backend CI runs "without a database, so the tests that
+need <code>TEST_DATABASE_URL</code> are skipped". That stopped being true with PR #149. Out of the docs lane for this
+handbook; worth a small <code>docs/</code> PR.</p>
+</div>
+<h2 id="localization-tool-toolgen_l10nsh">Localization tool: <code>tool/gen_l10n.sh</code><a class="headerlink" href="#localization-tool-toolgen_l10nsh" title="Permanent link">&para;</a></h2>
+<p>The <strong>only</strong> script in <code>tool/</code> (only hh11909 edits it; everyone runs it). For each feature with
+<code>lib/features/&lt;f&gt;/l10n/&lt;f&gt;_en.arb</code>, plus the app-wide <code>shared</code> set in <code>lib/core/l10n/</code>:</p>
+<ol>
+<li><strong>Validates</strong> EN against AR (<code>tool/gen_l10n.sh:135</code>): same keys in both, every key has an <code>@key</code>
+   description. All features are validated <strong>before</strong> anything is generated (<code>tool/gen_l10n.sh:269</code>), so a bad
+   ARB never leaves a half-generated tree.</li>
+<li>Runs <strong>one <code>flutter gen-l10n</code> per feature</strong> (<code>tool/gen_l10n.sh:189</code>) into <code>l10n/generated/</code>, class
+   <code>&lt;Feature&gt;L10n</code>.</li>
+<li>Writes a <code>context.&lt;feature&gt;L10n</code> extension (<code>tool/gen_l10n.sh:197</code>).</li>
+<li>Rebuilds the registry <code>lib/core/l10n/l10n.dart</code> (<code>featureL10nDelegates</code>, <code>tool/gen_l10n.sh:209</code>), which
+   <code>MaterialApp</code> spreads (<code>lib/app.dart:244</code>).</li>
+</ol>
+<p><code>write_if_changed</code> (<code>tool/gen_l10n.sh:97</code>) only touches a file whose content changed, so re-running is quiet in
+git. On a merge conflict in <code>l10n.dart</code>, re-run the script instead of resolving by hand.</p>
+<div class="admonition question">
+<p class="admonition-title">Why one ARB set per feature, not one big file?</p>
+<p>One shared <code>app_en.arb</code> would be edited by every dev on every UI task: a conflict magnet. Per-feature ARBs
+keep each dev inside their lane; only the generated registry is shared, and it is rebuilt, never edited.</p>
+</div>
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Side</th>
+<th>Command</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flutter</td>
+<td><code>flutter test</code> (or <code>flutter test test/features/&lt;f&gt;/</code>)</td>
+<td>About 130 test files under <code>test/</code>. Only <code>flutter_test</code>: no <code>bloc_test</code>, no <code>mocktail</code>. Cubit tests record the emitted states with a small helper (e.g. <code>test/features/auth/helpers/collect.dart</code>) and compare the list; fakes are hand-written classes that implement the repository (<code>test/features/auth/helpers/fakes.dart:22</code>); widget tests pump real pages over fake repositories; <code>test/helpers/localized_app.dart</code> wraps a widget with the l10n delegates. No test script.</td>
+</tr>
+<tr>
+<td>Backend</td>
+<td><code>python -m pytest</code> inside <code>backend/</code></td>
+<td>Firebase is faked (<code>FakeFirebase</code>, <code>backend/tests/conftest.py:36</code>: <code>good-token</code> is valid). Database tests use <code>TEST_DATABASE_URL</code>, never <code>DATABASE_URL</code> (<code>backend/tests/conftest.py:83</code>), migrate it down and up once per session (<code>:93</code>), and roll back each test (<code>:110</code>).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="definition-of-done-short-form">Definition of done (short form)<a class="headerlink" href="#definition-of-done-short-form" title="Permanent link">&para;</a></h2>
+<p>All changes in your lane (<code>git diff --stat develop...HEAD</code>); tests written first; <code>flutter analyze</code> clean and
+feature tests pass, or <code>pytest</code> passes; EN and AR strings for every new key, no hard-coded strings or colors;
+screens match <code>docs/ui-design.md</code> in light/dark and LTR/RTL; TODO ticked, committed and pushed; proposals
+written; draft PR only if asked; never merged by you. Full list: <code>docs/agents/workflow.md</code>.</p>
+<p>Related: <a href="../01-system/index.html">System overview</a>, <a href="../09-tricks/index.html">Tricks and gotchas</a>,
+<a href="../11-config/index.html">Config, keys and APIs</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.indexes", "navigation.top", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>
